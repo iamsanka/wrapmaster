@@ -1,37 +1,39 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-const slides = [
-  {
-    image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=1400',
-    headline: 'Freshly Crafted Wraps',
-    subtext: 'Made to order with the finest ingredients',
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1400',
-    headline: 'Bold Asian Flavours',
-    subtext: 'Authentic recipes brought to your table',
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1400',
-    headline: 'Taste the Difference',
-    subtext: 'Fresh ingredients, bold flavours, every time',
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=1400',
-    headline: 'Refresh and Revive',
-    subtext: 'Cold drinks and smoothies made fresh daily',
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1400',
-    headline: 'Good Food, Great Moments',
-    subtext: 'Come dine with us or order for collection',
-  },
-];
+import useTranslation from '../../hooks/useTranslation';
 
 const HeroSection = () => {
+  const { t } = useTranslation();
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(true);
+
+  const slides = [
+    {
+      image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=1400',
+      headline: t('hero_slide1_title'),
+      subtext: t('hero_slide1_sub'),
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1400',
+      headline: t('hero_slide2_title'),
+      subtext: t('hero_slide2_sub'),
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1400',
+      headline: t('hero_slide3_title'),
+      subtext: t('hero_slide3_sub'),
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=1400',
+      headline: t('hero_slide4_title'),
+      subtext: t('hero_slide4_sub'),
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1400',
+      headline: t('hero_slide5_title'),
+      subtext: t('hero_slide5_sub'),
+    },
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -51,7 +53,6 @@ const HeroSection = () => {
 
   const prev = () => goTo((current - 1 + slides.length) % slides.length);
   const next = () => goTo((current + 1) % slides.length);
-
   const slide = slides[current];
 
   return (
@@ -61,24 +62,18 @@ const HeroSection = () => {
       marginTop: 'var(--navbar-height)',
       overflow: 'hidden',
     }}>
-
-      {/* Background image */}
       <div style={{
         position: 'absolute', inset: 0,
-        backgroundImage: `url(${slide.image})`,
+        backgroundImage: 'url(' + slide.image + ')',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         transition: 'opacity 0.3s ease',
         opacity: animating ? 1 : 0,
       }} />
-
-      {/* Dark overlay */}
       <div style={{
         position: 'absolute', inset: 0,
         background: 'rgba(0,0,0,0.5)',
       }} />
-
-      {/* Text content */}
       <div style={{
         position: 'absolute', inset: 0,
         display: 'flex', flexDirection: 'column',
@@ -106,11 +101,9 @@ const HeroSection = () => {
         </p>
       </div>
 
-      {/* Prev / Next arrows */}
-      <button onClick={prev} style={arrowBtn('left')}>&#8249;</button>
-      <button onClick={next} style={arrowBtn('right')}>&#8250;</button>
+      <button onClick={prev} style={arrowBtn('left')}>{'‹'}</button>
+      <button onClick={next} style={arrowBtn('right')}>{'›'}</button>
 
-      {/* Dot indicators */}
       <div style={{
         position: 'absolute', bottom: '80px',
         left: '50%', transform: 'translateX(-50%)',
@@ -119,8 +112,7 @@ const HeroSection = () => {
         {slides.map((_, i) => (
           <button key={i} onClick={() => goTo(i)} style={{
             width: i === current ? '24px' : '10px',
-            height: '10px',
-            borderRadius: '5px',
+            height: '10px', borderRadius: '5px',
             background: i === current
               ? 'var(--color-secondary)'
               : 'rgba(255,255,255,0.5)',
@@ -130,7 +122,6 @@ const HeroSection = () => {
         ))}
       </div>
 
-      {/* Fixed View Menu button at bottom */}
       <div style={{
         position: 'absolute', bottom: '24px',
         left: '50%', transform: 'translateX(-50%)',
@@ -146,7 +137,7 @@ const HeroSection = () => {
           letterSpacing: '0.5px',
           display: 'inline-block',
         }}>
-          View Our Menu →
+          {t('hero_menu_btn')} {'→'}
         </Link>
       </div>
     </div>
@@ -162,7 +153,8 @@ const arrowBtn = (side) => ({
   fontSize: '2.5rem', cursor: 'pointer',
   width: '50px', height: '50px',
   borderRadius: '50%',
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  display: 'flex', alignItems: 'center',
+  justifyContent: 'center',
   transition: 'background 0.2s',
 });
 

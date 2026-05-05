@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApi } from '../../hooks/useApi';
 import { publicApi } from '../../services/api';
+import useTranslation from '../../hooks/useTranslation';
 
 const fallbackImages = [
   { id: 1, imageUrl: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600', altText: 'Falafel wrap' },
@@ -15,6 +16,7 @@ const fallbackImages = [
 
 const GallerySection = () => {
   const { data } = useApi(publicApi.getGallery);
+  const { t } = useTranslation();
   const images = (data && data.length > 0) ? data : fallbackImages;
 
   return (
@@ -26,58 +28,48 @@ const GallerySection = () => {
         <p style={{
           color: 'var(--color-secondary)', fontWeight: 700,
           textTransform: 'uppercase', letterSpacing: '2px',
-          fontSize: '0.85rem', textAlign: 'center', marginBottom: '0.75rem',
+          fontSize: '0.85rem', textAlign: 'center',
+          marginBottom: '0.75rem',
         }}>
-          Our Food
+          {t('gallery_tag')}
         </p>
         <h2 style={{
           color: 'var(--color-primary)', textAlign: 'center',
           fontSize: 'clamp(1.8rem, 3vw, 2.5rem)',
           fontWeight: 800, marginBottom: '3rem',
         }}>
-          Fresh Every Day
+          {t('gallery_title')}
         </h2>
-
-        {/* 3-2-3 pattern using CSS columns */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           gap: '1rem',
         }}>
-          {images.map((img, index) => {
-            const rowPosition = index % 5;
-            const isWideRow = rowPosition === 3 || rowPosition === 4;
-            return (
-              <div
-                key={img.id}
+          {images.map(img => (
+            <div
+              key={img.id}
+              style={{
+                aspectRatio: '1/1', overflow: 'hidden',
+                borderRadius: 'var(--border-radius)',
+                boxShadow: 'var(--shadow-sm)',
+              }}
+              className="gallery-item"
+            >
+              <img
+                src={img.imageUrl}
+                alt={img.altText || 'Gallery image'}
                 style={{
-                  gridColumn: isWideRow ? 'span 1' : 'span 1',
-                  aspectRatio: '1/1',
-                  overflow: 'hidden',
-                  borderRadius: 'var(--border-radius)',
-                  boxShadow: 'var(--shadow-sm)',
-                  position: 'relative',
+                  width: '100%', height: '100%',
+                  objectFit: 'cover',
+                  transition: 'transform 0.4s ease',
                 }}
-                className="gallery-item"
-              >
-                <img
-                  src={img.imageUrl}
-                  alt={img.altText || 'Gallery image'}
-                  style={{
-                    width: '100%', height: '100%',
-                    objectFit: 'cover',
-                    transition: 'transform 0.4s ease',
-                  }}
-                  className="gallery-img"
-                />
-              </div>
-            );
-          })}
+                className="gallery-img"
+              />
+            </div>
+          ))}
         </div>
       </div>
-      <style>{`
-        .gallery-item:hover .gallery-img { transform: scale(1.06); }
-      `}</style>
+      <style>{'  .gallery-item:hover .gallery-img { transform: scale(1.06); }'}</style>
     </section>
   );
 };

@@ -1,25 +1,20 @@
 import React from 'react';
 import { useCart } from '../../context/CartContext';
 import { formatPrice } from '../../utils/formatters';
+import useTranslation from '../../hooks/useTranslation';
 
 const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
   const { cartItems, removeFromCart, updateQuantity, cartTotal } = useCart();
+  const { t } = useTranslation();
 
   if (!isOpen) return null;
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        onClick={onClose}
-        style={{
-          position: 'fixed', inset: 0,
-          background: 'rgba(0,0,0,0.5)',
-          zIndex: 1500,
-        }}
-      />
-
-      {/* Drawer */}
+      <div onClick={onClose} style={{
+        position: 'fixed', inset: 0,
+        background: 'rgba(0,0,0,0.5)', zIndex: 1500,
+      }} />
       <div style={{
         position: 'fixed', top: 0, right: 0, bottom: 0,
         width: '100%', maxWidth: '400px',
@@ -27,8 +22,6 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
         zIndex: 1501, display: 'flex', flexDirection: 'column',
         boxShadow: 'var(--shadow-lg)',
       }}>
-
-        {/* Header */}
         <div style={{
           display: 'flex', justifyContent: 'space-between',
           alignItems: 'center', padding: '1.25rem 1.5rem',
@@ -36,24 +29,24 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
           background: 'var(--color-primary)',
         }}>
           <h3 style={{ color: 'var(--color-white)', margin: 0 }}>
-            Your Cart {cartItems.length > 0 && `(${cartItems.length})`}
+            {t('cart_title')}
+            {cartItems.length > 0 && ' (' + cartItems.length + ')'}
           </h3>
           <button onClick={onClose} style={{
             background: 'none', border: 'none',
-            color: 'var(--color-white)', fontSize: '1.5rem',
-            cursor: 'pointer',
-          }}>✕</button>
+            color: 'var(--color-white)',
+            fontSize: '1.5rem', cursor: 'pointer',
+          }}>{'✕'}</button>
         </div>
 
-        {/* Items */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '1rem' }}>
           {cartItems.length === 0 ? (
             <div style={{
               textAlign: 'center', padding: '3rem 1rem',
               color: '#9ca3af',
             }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🛒</div>
-              <p>Your cart is empty</p>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>{'🛒'}</div>
+              <p>{t('cart_empty')}</p>
             </div>
           ) : (
             cartItems.map(item => (
@@ -79,18 +72,16 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
                       color: '#dc2626', cursor: 'pointer',
                       fontSize: '1rem', padding: '0 4px',
                     }}
-                  >🗑</button>
+                  >{'🗑'}</button>
                 </div>
-
                 {item.removedIngredients?.length > 0 && (
                   <p style={{
                     color: '#9ca3af', fontSize: '0.8rem',
                     marginBottom: '8px',
                   }}>
-                    Without: {item.removedIngredients.join(', ')}
+                    {t('cart_without') + ': ' + item.removedIngredients.join(', ')}
                   </p>
                 )}
-
                 <div style={{
                   display: 'flex', justifyContent: 'space-between',
                   alignItems: 'center',
@@ -101,17 +92,21 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
                     <button
                       onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
                       style={qtyBtn}
-                    >−</button>
-                    <span style={{ fontWeight: 700, minWidth: '20px', textAlign: 'center' }}>
+                    >{'−'}</button>
+                    <span style={{
+                      fontWeight: 700,
+                      minWidth: '20px', textAlign: 'center',
+                    }}>
                       {item.quantity}
                     </span>
                     <button
                       onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
                       style={qtyBtn}
-                    >+</button>
+                    >{'+'}</button>
                   </div>
                   <span style={{
-                    fontWeight: 700, color: 'var(--color-highlight)',
+                    fontWeight: 700,
+                    color: 'var(--color-highlight)',
                   }}>
                     {formatPrice(item.itemTotal)}
                   </span>
@@ -121,7 +116,6 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
           )}
         </div>
 
-        {/* Footer */}
         <div style={{
           padding: '1.25rem 1.5rem',
           borderTop: '1px solid #f3f4f6',
@@ -129,11 +123,12 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
         }}>
           <div style={{
             display: 'flex', justifyContent: 'space-between',
-            marginBottom: '1rem', fontSize: '1.2rem', fontWeight: 800,
+            marginBottom: '1rem',
+            fontSize: '1.2rem', fontWeight: 800,
           }}>
-            <span>Total</span>
+            <span>{t('cart_total')}</span>
             <span style={{ color: 'var(--color-highlight)' }}>
-              €{cartTotal}
+              {'€' + cartTotal}
             </span>
           </div>
           <button
@@ -150,7 +145,7 @@ const CartDrawer = ({ isOpen, onClose, onCheckout }) => {
               cursor: cartItems.length === 0 ? 'not-allowed' : 'pointer',
             }}
           >
-            Place Order →
+            {t('cart_place_order')} {'→'}
           </button>
         </div>
       </div>
