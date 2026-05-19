@@ -86,7 +86,7 @@ const Navbar = () => {
         textDecoration: 'none', letterSpacing: '1px',
         flexShrink: 0,
       }}>
-        {'🌯'} WrapMaster
+        {'🌯'} RestaurantName
       </Link>
 
       {/* Desktop nav links */}

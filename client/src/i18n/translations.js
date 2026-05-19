@@ -26,7 +26,7 @@ const translations = {
     // ── About ───────────────────────────────────────────
     about_tag:         'Our Story',
     about_title:       'Fresh Food Made With Passion',
-    about_p1:          'WrapMaster was born from a love of bold flavours and fresh ingredients. We believe great food should be fast without compromising on quality or taste.',
+    about_p1:          'RestaurantName was born from a love of bold flavours and fresh ingredients. We believe great food should be fast without compromising on quality or taste.',
     about_p2:          'Every wrap, bowl and drink is made fresh to your order using locally sourced produce and authentic recipes from around the world.',
     about_stat1_num:   'Est. 2018',
     about_stat1_label: 'Serving since',

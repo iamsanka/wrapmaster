@@ -215,7 +215,7 @@ const ContactSection = () => {
               lineHeight: 1.6,
               borderBottom: '1px dashed rgba(255,255,255,0.3)',
             }}>
-              Arkadiankatu 19c, 00100 Helsinki
+              Arkadiankatu, 00100 Helsinki
             </span>
           </a>
 
@@ -253,8 +253,8 @@ const ContactSection = () => {
 
           {/* Phone */}
           <PhoneContact
-            number="+358503699361"
-            display="+358 503699361"
+            number="+"
+            display="+358 501234567"
           />
 
           {/* Social links */}
